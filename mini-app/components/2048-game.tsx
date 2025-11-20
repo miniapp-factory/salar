@@ -11,7 +11,7 @@ function randomTile() {
   return Math.random() < 0.9 ? 2 : 4;
 }
 
-function emptyPositions(grid) {
+function emptyPositions(grid: number[][]): [number, number][] {
   const positions = [];
   for (let r = 0; r < GRID_SIZE; r++) {
     for (let c = 0; c < GRID_SIZE; c++) {
@@ -120,7 +120,7 @@ export function Game2048() {
   useEffect(() => {
     window.addEventListener('keydown', handleKey);
     return () => window.removeEventListener('keydown', handleKey);
-  }, [grid, gameOver]);
+  }, [grid, gameOver, handleKey]);
 
   const resetGame = () => {
     const g = Array.from({ length: GRID_SIZE }, () => Array(GRID_SIZE).fill(0));
