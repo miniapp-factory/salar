@@ -114,7 +114,7 @@ export function Game2048() {
     else if (e.key === 'ArrowRight') move('right');
     else if (e.key === 'ArrowDown') move('down');
     else if (e.key === 'ArrowLeft') move('left');
-  };
+  }, [gameOver]);
 
   useEffect(() => {
     window.addEventListener('keydown', handleKey);
