@@ -11,11 +11,11 @@ function randomTile() {
   return Math.random() < 0.9 ? 2 : 4;
 }
 
-function emptyPositions(grid: number[][]): [number, number][] {
-  const positions: [number, number][] = [];
+function emptyPositions(grid: number[][]): number[][] {
+  const positions: number[][] = [];
   for (let r = 0; r < GRID_SIZE; r++) {
     for (let c = 0; c < GRID_SIZE; c++) {
-      if (!grid[r][c]) positions.push([r, c]);
+      if (!grid[r][c]) positions.push([r, c] as [number, number]);
     }
   }
   return positions;
@@ -98,8 +98,7 @@ export function Game2048() {
 
     if (!moved) return;
 
-    setGrid(rotated);
-    setGrid(prev => addRandomTile(rotated));
+    setGrid(addRandomTile(rotated));
 
     if (rotated.flat().includes(2048)) setWon(true);
     if (!emptyPositions(rotated).length && !rotated.flat().some((v, idx, arr) => {
@@ -120,7 +119,7 @@ export function Game2048() {
   useEffect(() => {
     window.addEventListener('keydown', handleKey);
     return () => window.removeEventListener('keydown', handleKey);
-  }, [grid, gameOver]);
+  }, [handleKey]);
 
   const resetGame = () => {
     const g = Array.from({ length: GRID_SIZE }, () => Array(GRID_SIZE).fill(0));
