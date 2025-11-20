@@ -1,5 +1,5 @@
 'use client';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { Button } from '@/components/ui/button';
 import { Share } from '@/components/share';
 import { url } from '@/lib/metadata';
@@ -12,7 +12,7 @@ function randomTile() {
 }
 
 function emptyPositions(grid: number[][]): [number, number][] {
-  const positions = [];
+  const positions: [number, number][] = [];
   for (let r = 0; r < GRID_SIZE; r++) {
     for (let c = 0; c < GRID_SIZE; c++) {
       if (!grid[r][c]) positions.push([r, c]);
@@ -41,7 +41,7 @@ export function Game2048() {
     const [r, c] = empties[Math.floor(Math.random() * empties.length)];
     g[r][c] = randomTile();
     return g;
-  };
+  }, []);
 
   const move = (dir) => {
     if (gameOver) return;
@@ -55,7 +55,7 @@ export function Game2048() {
       while (i < filtered.length) {
         if (i + 1 < filtered.length && filtered[i] === filtered[i + 1]) {
           merged.push(filtered[i] * 2);
-          setScore(prev => prev + filtered[i] * 2);
+          setScore(score => score + filtered[i] * 2);
           i += 2;
         } else {
           merged.push(filtered[i]);
@@ -110,7 +110,7 @@ export function Game2048() {
     })) setGameOver(true);
   };
 
-  const handleKey = (e) => {
+  const handleKey = useCallback((e) => {
     if (e.key === 'ArrowUp') move('up');
     else if (e.key === 'ArrowRight') move('right');
     else if (e.key === 'ArrowDown') move('down');
@@ -120,7 +120,7 @@ export function Game2048() {
   useEffect(() => {
     window.addEventListener('keydown', handleKey);
     return () => window.removeEventListener('keydown', handleKey);
-  }, [grid, gameOver, handleKey]);
+  }, [grid, gameOver]);
 
   const resetGame = () => {
     const g = Array.from({ length: GRID_SIZE }, () => Array(GRID_SIZE).fill(0));
